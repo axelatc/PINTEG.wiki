@@ -24,3 +24,12 @@ Myysql < 8.0 ne supporte pas les CHECK constraints donc il faut faire des TRIGGE
 => je décide de ne pas faire de trigger
 > From MySQL 8.0.16, check constraints are respected - https://dev.mysql.com/doc/refman/8.0/en/create-table.html
 > src: https://stackoverflow.com/questions/3027118/using-a-check-contraint-in-mysql-for-controlling-string-length#comment117818846_3027133
+
+## How do you set a default value for a MySQL Datetime column?
+MPORTANT EDIT: It is now possible to achieve this with DATETIME fields since MySQL 5.6.5,
+In version 5.6.5, it is possible to set a default value on a datetime column, and even make a column that will update when the row is updated. The type definition:
+
+CREATE TABLE foo (
+    creation_time     DATETIME DEFAULT CURRENT_TIMESTAMP,
+    modification_time DATETIME ON UPDATE CURRENT_TIMESTAMP
+)
